@@ -1,0 +1,5 @@
+services:
+  bot:
+    build: .
+    image: chatgpt-acc-bot:dev
+    pull_policy: never

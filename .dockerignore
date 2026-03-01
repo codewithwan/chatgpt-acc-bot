@@ -1,0 +1,11 @@
+.git
+.gitignore
+.env
+data
+tmp
+dist
+test
+*.db
+*.db-shm
+*.db-wal
+*.log

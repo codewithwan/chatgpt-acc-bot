@@ -1,0 +1,22 @@
+services:
+  playwright:
+    image: mcr.microsoft.com/playwright:v1.49.0-jammy
+    command: ["npx", "playwright", "run-server", "--port=3000", "--host=0.0.0.0"]
+    restart: unless-stopped
+    shm_size: '2gb'
+
+  bot:
+    image: ghcr.io/codewithwan/chatgpt-acc-bot:latest
+    pull_policy: always
+    init: true
+    depends_on:
+      - playwright
+    env_file:
+      - .env
+    environment:
+      AUTO_INSTALL_PLAYWRIGHT: "false"
+      DATABASE_PATH: /app/data/accounts.db
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    stop_grace_period: 30s
