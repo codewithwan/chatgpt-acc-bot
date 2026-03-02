@@ -1,6 +1,7 @@
 package services
 
 import (
+	"chatgpt-account-bot/utils"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -78,6 +79,8 @@ func (b *BrowserService) LaunchContext(pw *playwright.Playwright, debug bool) (p
 		b.Browser = connectedBrowser
 		b.Context = ctx
 		return ctx, nil
+	} else {
+		utils.Sugared.Warnf("Remote Playwright connect failed, falling back to local: %v", err)
 	}
 
 	uniqueID := uuid.New().String()[:8]
